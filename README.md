@@ -2,6 +2,12 @@
 
 An LLM-based system built with DSPy that takes a problem description in one domain and searches for analogous solutions in completely different fields.
 
+```bash
+pip install -r requirements.txt
+export ANTHROPIC_API_KEY='your-key-here'   # or put it in a .env file
+python example_usage.py                     # menu of example problems
+```
+
 ## Overview
 
 The Cross-Domain Solution Matcher helps you discover innovative solutions by finding analogies in unexpected domains. For example:
@@ -19,6 +25,8 @@ The system uses a multi-stage DSPy pipeline:
 4. **Synthesis**: Combines insights into actionable recommendations
 
 ## Architecture
+
+See [ARCHITECTURE.md](ARCHITECTURE.md) for the full pipeline diagram and data flow.
 
 ### DSPy Modules
 
@@ -44,7 +52,7 @@ The system uses a multi-stage DSPy pipeline:
 pip install -r requirements.txt
 ```
 
-3. Set up your Anthropic API key:
+3. Set up your Anthropic API key (environment variable or a `.env` file, loaded with python-dotenv):
 ```bash
 export ANTHROPIC_API_KEY='your-key-here'
 ```
@@ -98,7 +106,7 @@ matcher = CrossDomainSolutionMatcher(max_domains=5, verbose=False)
 
 Try it:
 ```bash
-python demo_verbose.py
+python cross_domain_matcher.py
 ```
 
 ### Interactive Examples
@@ -240,9 +248,10 @@ CROSS-DOMAIN SOLUTIONS
 ## Project Structure
 
 ```
-cdsm/
+Cross-Domain-Solution-Matcher/
 ├── cross_domain_matcher.py   # Main module with DSPy implementation
 ├── example_usage.py           # Interactive examples
+├── ARCHITECTURE.md            # Pipeline diagram and data flow
 ├── requirements.txt           # Dependencies
 └── README.md                  # This file
 ```
@@ -309,10 +318,6 @@ optimized_matcher = optimizer.compile(matcher, trainset=examples)
 - Some mappings may require creative interpretation
 - Cost scales with number of domains explored
 
-## License
-
-MIT License - feel free to use and modify
-
 ## Contributing
 
 Contributions welcome! Areas for improvement:
@@ -326,3 +331,7 @@ Contributions welcome! Areas for improvement:
 
 - [DSPy Documentation](https://dspy-docs.vercel.app/)
 - [DSPy GitHub](https://github.com/stanfordnlp/dspy)
+
+## License
+
+MIT License - feel free to use and modify
